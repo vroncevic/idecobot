@@ -4,7 +4,7 @@
 Module
     cli_engine_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     idecobot is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,8 +24,11 @@ from __future__ import annotations
 from unittest import TestCase, main
 from unittest.mock import MagicMock
 
-from ats_utilities.exceptions import ATSRuntimeError, ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_runtime_error import ATSRuntimeError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.option.imanager import IOptionManager
+from ats_utilities.option.strategy.iparser_strategy import IParserStrategy
 
 from idecobot.core.service.iservice import IService
 from idecobot.infrastructure.cli.engine import CLI
@@ -35,10 +38,10 @@ from idecobot.infrastructure.command.icommand_definition import ICommandDefiniti
 from idecobot.infrastructure.command.icommand_executor import ICommandExecutor
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/idecobot'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/idecobot'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/idecobot/blob/dev/LICENSE'
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -98,7 +101,7 @@ class TestCLIEngine(TestCase):
         '''
         Tests bundle ingestion and command registration.
         '''
-        self._parser_mock.register_commands.assert_called_once_with([self._def_mock])
+        self._parser_mock.strategy.register_commands.assert_called_once_with([self._def_mock])
 
     def test_is_initialized(self) -> None:
         '''
@@ -110,7 +113,7 @@ class TestCLIEngine(TestCase):
         '''
         Tests command execution dispatch.
         '''
-        self._parser_mock.parse_command.return_value = ('studio', {'file': 'sample.cobot'})
+        self._parser_mock.strategy.parse_command.return_value = ('studio', {'file': 'sample.cobot'})
         self._exec_mock.execute.return_value = {'returncode': 0, 'stdout': 'ok', 'stderr': ''}
 
         result = self._cli.run()
@@ -124,7 +127,7 @@ class TestCLIEngine(TestCase):
         '''
         Tests handling unknown command.
         '''
-        self._parser_mock.parse_command.return_value = ('nonexistent', {})
+        self._parser_mock.strategy.parse_command.return_value = ('nonexistent', {})
         result = self._cli.run()
         self.assertEqual(result['returncode'], 1)
         self.assertIn('command not found', str(result['stderr']))
@@ -133,7 +136,7 @@ class TestCLIEngine(TestCase):
         '''
         Tests handling ATSRuntimeError during parse.
         '''
-        self._parser_mock.parse_command.side_effect = ATSRuntimeError('Parse failure')
+        self._parser_mock.strategy.parse_command.side_effect = ATSRuntimeError('Parse failure')
         result = self._cli.run()
         self.assertEqual(result['returncode'], 1)
         self.assertIn('Parse failure', str(result['stderr']))
@@ -142,7 +145,7 @@ class TestCLIEngine(TestCase):
         '''
         Tests handling ATSValueError during parse.
         '''
-        self._parser_mock.parse_command.side_effect = ATSValueError('Missing value')
+        self._parser_mock.strategy.parse_command.side_effect = ATSValueError('Missing value')
         result = self._cli.run()
         self.assertEqual(result['returncode'], 1)
         self.assertIn('Missing value', str(result['stderr']))
@@ -151,7 +154,7 @@ class TestCLIEngine(TestCase):
         '''
         Tests handling ATSTypeError during parse.
         '''
-        self._parser_mock.parse_command.side_effect = ATSTypeError('Type mismatch')
+        self._parser_mock.strategy.parse_command.side_effect = ATSTypeError('Type mismatch')
         result = self._cli.run()
         self.assertEqual(result['returncode'], 1)
         self.assertIn('Type mismatch', str(result['stderr']))

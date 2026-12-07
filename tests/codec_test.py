@@ -4,7 +4,7 @@
 Module
     test_codec.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     idecobot is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -51,10 +51,10 @@ from idecobot.infrastructure.communication.protocol.system_codec import SystemCo
 from idecobot.infrastructure.communication.protocol.tool_codec import ToolCodec
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/idecobot'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/idecobot'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/idecobot/blob/dev/LICENSE'
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -212,12 +212,12 @@ class TestMyCobotProtocolCodec(TestCase):
         tool = ToolCodec(constants=self.constants)
         system = SystemCodec(constants=self.constants)
 
-        self.assertEqual(framer.get_version(), '1.0.3')
-        self.assertEqual(motion.get_version(), '1.0.3')
-        self.assertEqual(tool.get_version(), '1.0.3')
-        self.assertEqual(system.get_version(), '1.0.3')
-        self.assertEqual(self.codec.get_version(), '1.0.3')
-        self.assertEqual(ProtocolCodecFactory.get_version(), '1.0.3')
+        self.assertEqual(framer.get_version(), '1.0.4')
+        self.assertEqual(motion.get_version(), '1.0.4')
+        self.assertEqual(tool.get_version(), '1.0.4')
+        self.assertEqual(system.get_version(), '1.0.4')
+        self.assertEqual(self.codec.get_version(), '1.0.4')
+        self.assertEqual(ProtocolCodecFactory.get_version(), '1.0.4')
 
 
 if __name__ == '__main__':

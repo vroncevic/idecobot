@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     idecobot is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -26,7 +26,8 @@ from logging import ERROR, INFO
 from sys import stdout
 
 from ats_utilities.base.engine import Base
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.logger.ilogger import ILogger
 
 from idecobot.infrastructure.cli.icli import ICLI
@@ -34,10 +35,10 @@ from idecobot.setup.bundle import IDECobotBundle
 from idecobot.setup.validator import IDECobotBundleValidator
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/idecobot'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/idecobot'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/idecobot/blob/dev/LICENSE'
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -78,7 +79,7 @@ class IDECobot(Base):
 
             # Initialize base engine
             super().__init__(bundle.base)
-            self._logger = self.get_context().logger
+            self._logger = self.get_bundle().context_bundle.logger
 
             # Mark as not initialized (waiting for other components to be initialized)
             self._is_initialized = False
@@ -127,13 +128,13 @@ class IDECobot(Base):
                 self._logger.write_log(INFO, '✅ idecobot: exiting successfully!')
                 return True
 
-            self._logger.write_log(ERROR, '❌ idecobot: engine not initialized!')
+            stdout.write('❌ idecobot: engine not initialized!\n')
             return False
 
         except (ATSValueError, ATSTypeError) as exc:
-            self._logger.write_log(ERROR, f'❌ idecobot: {exc}!')
+            stdout.write(f'❌ idecobot: {exc}!\n')
             return False
 
         except Exception as exc:
-            self._logger.write_log(ERROR, f'❌ idecobot unexpected exception: {exc}!')
+            stdout.write(f'❌ idecobot unexpected exception: {exc}!\n')
             return False

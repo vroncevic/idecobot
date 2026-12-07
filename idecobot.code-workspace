@@ -2,6 +2,12 @@
 	"folders": [
 		{
 			"path": "."
+		},
+		{
+			"path": "../../../../../avr/transponder/github/transponder"
+		},
+		{
+			"path": "../../../../../avr/trackedbot/github/trackedbot"
 		}
 	],
 	"settings": {}

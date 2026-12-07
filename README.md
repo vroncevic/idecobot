@@ -19,7 +19,6 @@ other information that should be provided before the modules are installed.
 - [🚀 Installation](#-installation)
     - [Install using pip](#install-using-pip)
     - [Install using build](#install-using-build)
-    - [Install using py setup](#install-using-py-setup)
     - [Install using docker](#install-using-docker)
 - [📦 Dependencies](#-dependencies)
 - [📁 Tool structure](#-tool-structure)
@@ -55,7 +54,6 @@ Used next development environment
 Currently there are three ways to install package
 * Install process based on using pip mechanism
 * Install process based on build mechanism
-* Install process based on setup.py mechanism
 * Install process based on docker mechanism
 
 ##### Install using pip
@@ -81,30 +79,13 @@ cd idecobot-x.y.z/
 # python3
 wget https://bootstrap.pypa.io/get-pip.py
 python3 get-pip.py 
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
+python3 -m pip install --upgrade pip setuptools packaging build
 pip3 install -r requirements.txt
 python3 -m build --no-isolation --wheel
 pip3 install ./dist/idecobot-*-py3-none-any.whl
 rm -f get-pip.py
 chmod 755 /usr/local/lib/python3.10/dist-packages/usr/local/bin/idecobot_run.py
 ln -s /usr/local/lib/python3.10/dist-packages/usr/local/bin/idecobot_run.py /usr/local/bin/idecobot_run.py
-```
-
-##### Install using py setup
-
-Navigate to **[release page](https://github.com/vroncevic/idecobot/releases)** download and extract release archive.
-
-To install **idecobot** locate and run setup.py with arguments
-
-```bash
-tar xvzf idecobot-x.y.z.tar.gz
-cd idecobot-x.y.z
-# python3
-pip3 install -r requirements.txt
-python3 setup.py install_lib
-python3 setup.py install_egg_info
 ```
 
 ##### Install using docker
@@ -654,13 +635,13 @@ All communication between **idecobot** and the physical **myCobot 280** microcon
 | `idecobot/core/service/dsl/compiler/commands/__init__.py` | 9 | 0 | 100%|
 | `idecobot/core/service/dsl/compiler/commands/home_command_compiler.py` | 28 | 0 | 100%|
 | `idecobot/core/service/dsl/compiler/commands/icommand_compiler.py` | 20 | 0 | 100%|
-| `idecobot/core/service/dsl/compiler/commands/move_coords_command_compiler.py` | 37 | 1 | 97%|
-| `idecobot/core/service/dsl/compiler/commands/move_joints_command_compiler.py` | 35 | 1 | 97%|
-| `idecobot/core/service/dsl/compiler/commands/power_command_compiler.py` | 25 | 1 | 96%|
-| `idecobot/core/service/dsl/compiler/commands/relax_command_compiler.py` | 25 | 1 | 96%|
-| `idecobot/core/service/dsl/compiler/commands/speed_command_compiler.py` | 25 | 1 | 96%|
-| `idecobot/core/service/dsl/compiler/commands/tool_command_compiler.py` | 33 | 1 | 97%|
-| `idecobot/core/service/dsl/compiler/commands/wait_command_compiler.py` | 28 | 1 | 96%|
+| `idecobot/core/service/dsl/compiler/commands/move_coords_command_compiler.py` | 37 | 0 | 100%|
+| `idecobot/core/service/dsl/compiler/commands/move_joints_command_compiler.py` | 35 | 0 | 100%|
+| `idecobot/core/service/dsl/compiler/commands/power_command_compiler.py` | 25 | 0 | 100%|
+| `idecobot/core/service/dsl/compiler/commands/relax_command_compiler.py` | 25 | 0 | 100%|
+| `idecobot/core/service/dsl/compiler/commands/speed_command_compiler.py` | 25 | 0 | 100%|
+| `idecobot/core/service/dsl/compiler/commands/tool_command_compiler.py` | 33 | 0 | 100%|
+| `idecobot/core/service/dsl/compiler/commands/wait_command_compiler.py` | 28 | 0 | 100%|
 | `idecobot/core/service/dsl/compiler/compiler_context.py` | 34 | 0 | 100%|
 | `idecobot/core/service/dsl/compiler/imycobot_compiler.py` | 19 | 0 | 100%|
 | `idecobot/core/service/dsl/compiler/mycobot_compiler.py` | 34 | 0 | 100%|
@@ -668,50 +649,50 @@ All communication between **idecobot** and the physical **myCobot 280** microcon
 | `idecobot/core/service/dsl/imycobot_dsl_service.py` | 23 | 0 | 100%|
 | `idecobot/core/service/dsl/lexer/__init__.py` | 9 | 0 | 100%|
 | `idecobot/core/service/dsl/lexer/imycobot_lexer.py` | 17 | 0 | 100%|
-| `idecobot/core/service/dsl/lexer/mycobot_lexer.py` | 80 | 25 | 69%|
+| `idecobot/core/service/dsl/lexer/mycobot_lexer.py` | 80 | 0 | 100%|
 | `idecobot/core/service/dsl/linter/__init__.py` | 9 | 0 | 100%|
 | `idecobot/core/service/dsl/linter/imycobot_linter.py` | 18 | 0 | 100%|
-| `idecobot/core/service/dsl/linter/mycobot_linter.py` | 29 | 2 | 93%|
+| `idecobot/core/service/dsl/linter/mycobot_linter.py` | 29 | 0 | 100%|
 | `idecobot/core/service/dsl/linter/rules/__init__.py` | 9 | 0 | 100%|
-| `idecobot/core/service/dsl/linter/rules/ground_safety_rule.py` | 36 | 6 | 83%|
+| `idecobot/core/service/dsl/linter/rules/ground_safety_rule.py` | 36 | 0 | 100%|
 | `idecobot/core/service/dsl/linter/rules/imycobot_lint_rule.py` | 18 | 0 | 100%|
-| `idecobot/core/service/dsl/linter/rules/jerk_limit_rule.py` | 44 | 3 | 93%|
-| `idecobot/core/service/dsl/linter/rules/joint_bounds_rule.py` | 38 | 2 | 95%|
-| `idecobot/core/service/dsl/linter/rules/speed_limit_rule.py` | 38 | 6 | 84%|
-| `idecobot/core/service/dsl/linter/rules/workspace_reach_rule.py` | 39 | 8 | 79%|
-| `idecobot/core/service/dsl/mycobot_dsl_service.py` | 49 | 4 | 92%|
+| `idecobot/core/service/dsl/linter/rules/jerk_limit_rule.py` | 44 | 0 | 100%|
+| `idecobot/core/service/dsl/linter/rules/joint_bounds_rule.py` | 38 | 0 | 100%|
+| `idecobot/core/service/dsl/linter/rules/speed_limit_rule.py` | 38 | 0 | 100%|
+| `idecobot/core/service/dsl/linter/rules/workspace_reach_rule.py` | 39 | 0 | 100%|
+| `idecobot/core/service/dsl/mycobot_dsl_service.py` | 49 | 0 | 100%|
 | `idecobot/core/service/dsl/parser/__init__.py` | 9 | 0 | 100%|
 | `idecobot/core/service/dsl/parser/commands/__init__.py` | 9 | 0 | 100%|
-| `idecobot/core/service/dsl/parser/commands/home_command_parser.py` | 23 | 1 | 96%|
+| `idecobot/core/service/dsl/parser/commands/home_command_parser.py` | 23 | 0 | 100%|
 | `idecobot/core/service/dsl/parser/commands/icommand_parser.py` | 18 | 0 | 100%|
-| `idecobot/core/service/dsl/parser/commands/move_command_parser.py` | 57 | 7 | 88%|
-| `idecobot/core/service/dsl/parser/commands/power_command_parser.py` | 23 | 3 | 87%|
-| `idecobot/core/service/dsl/parser/commands/relax_command_parser.py` | 23 | 1 | 96%|
-| `idecobot/core/service/dsl/parser/commands/speed_command_parser.py` | 27 | 2 | 93%|
-| `idecobot/core/service/dsl/parser/commands/tool_command_parser.py` | 39 | 7 | 82%|
-| `idecobot/core/service/dsl/parser/commands/wait_command_parser.py` | 27 | 2 | 93%|
+| `idecobot/core/service/dsl/parser/commands/move_command_parser.py` | 57 | 0 | 100%|
+| `idecobot/core/service/dsl/parser/commands/power_command_parser.py` | 23 | 0 | 100%|
+| `idecobot/core/service/dsl/parser/commands/relax_command_parser.py` | 23 | 0 | 100%|
+| `idecobot/core/service/dsl/parser/commands/speed_command_parser.py` | 27 | 0 | 100%|
+| `idecobot/core/service/dsl/parser/commands/tool_command_parser.py` | 39 | 0 | 100%|
+| `idecobot/core/service/dsl/parser/commands/wait_command_parser.py` | 27 | 0 | 100%|
 | `idecobot/core/service/dsl/parser/imycobot_parser.py` | 19 | 0 | 100%|
-| `idecobot/core/service/dsl/parser/mycobot_parser.py` | 53 | 4 | 92%|
-| `idecobot/core/service/engine.py` | 40 | 3 | 92%|
+| `idecobot/core/service/dsl/parser/mycobot_parser.py` | 53 | 0 | 100%|
+| `idecobot/core/service/engine.py` | 40 | 0 | 100%|
 | `idecobot/core/service/iservice.py` | 24 | 0 | 100%|
 | `idecobot/core/service/kinematics/__init__.py` | 9 | 0 | 100%|
 | `idecobot/core/service/kinematics/ikinematic_validator.py` | 17 | 0 | 100%|
-| `idecobot/core/service/kinematics/kinematic_validator.py` | 29 | 1 | 97%|
-| `idecobot/engine.py` | 57 | 57 | 0%|
+| `idecobot/core/service/kinematics/kinematic_validator.py` | 29 | 0 | 100%|
+| `idecobot/engine.py` | 58 | 0 | 100%|
 | `idecobot/infrastructure/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/cli/__init__.py` | 9 | 0 | 100%|
-| `idecobot/infrastructure/cli/engine.py` | 39 | 0 | 100%|
+| `idecobot/infrastructure/cli/engine.py` | 41 | 0 | 100%|
 | `idecobot/infrastructure/cli/icli.py` | 15 | 0 | 100%|
 | `idecobot/infrastructure/cli/setup/__init__.py` | 9 | 0 | 100%|
-| `idecobot/infrastructure/cli/setup/bundle.py` | 22 | 1 | 95%|
-| `idecobot/infrastructure/cli/setup/dep_validator.py` | 36 | 0 | 100%|
+| `idecobot/infrastructure/cli/setup/bundle.py` | 22 | 0 | 100%|
+| `idecobot/infrastructure/cli/setup/dep_validator.py` | 37 | 0 | 100%|
 | `idecobot/infrastructure/cli/setup/dependencies.py` | 18 | 0 | 100%|
-| `idecobot/infrastructure/cli/setup/factory.py` | 37 | 1 | 97%|
+| `idecobot/infrastructure/cli/setup/factory.py` | 37 | 0 | 100%|
 | `idecobot/infrastructure/cli/setup/keys.py` | 28 | 0 | 100%|
-| `idecobot/infrastructure/cli/setup/opt_validator.py` | 36 | 0 | 100%|
+| `idecobot/infrastructure/cli/setup/opt_validator.py` | 37 | 0 | 100%|
 | `idecobot/infrastructure/cli/setup/options.py` | 17 | 0 | 100%|
-| `idecobot/infrastructure/cli/setup/registry.py` | 24 | 1 | 96%|
-| `idecobot/infrastructure/cli/setup/validator.py` | 43 | 0 | 100%|
+| `idecobot/infrastructure/cli/setup/registry.py` | 24 | 0 | 100%|
+| `idecobot/infrastructure/cli/setup/validator.py` | 44 | 0 | 100%|
 | `idecobot/infrastructure/command/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/command/command.py` | 16 | 0 | 100%|
 | `idecobot/infrastructure/command/icommand_definition.py` | 14 | 0 | 100%|
@@ -727,13 +708,13 @@ All communication between **idecobot** and the physical **myCobot 280** microcon
 | `idecobot/infrastructure/communication/protocol/iprotocol_framer.py` | 17 | 0 | 100%|
 | `idecobot/infrastructure/communication/protocol/isystem_codec.py` | 17 | 0 | 100%|
 | `idecobot/infrastructure/communication/protocol/itool_codec.py` | 15 | 0 | 100%|
-| `idecobot/infrastructure/communication/protocol/motion_codec.py` | 44 | 3 | 93%|
+| `idecobot/infrastructure/communication/protocol/motion_codec.py` | 44 | 0 | 100%|
 | `idecobot/infrastructure/communication/protocol/mycobot_protocol_codec.py` | 48 | 0 | 100%|
 | `idecobot/infrastructure/communication/protocol/protocol_codec_factory.py` | 22 | 0 | 100%|
-| `idecobot/infrastructure/communication/protocol/protocol_framer.py` | 27 | 1 | 96%|
+| `idecobot/infrastructure/communication/protocol/protocol_framer.py` | 27 | 0 | 100%|
 | `idecobot/infrastructure/communication/protocol/system_codec.py` | 22 | 0 | 100%|
 | `idecobot/infrastructure/communication/protocol/tool_codec.py` | 21 | 0 | 100%|
-| `idecobot/infrastructure/communication/serial_port_scanner.py` | 20 | 2 | 90%|
+| `idecobot/infrastructure/communication/serial_port_scanner.py` | 20 | 0 | 100%|
 | `idecobot/infrastructure/communication/streamer/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/communication/streamer/connection_manager.py` | 24 | 0 | 100%|
 | `idecobot/infrastructure/communication/streamer/controller_factory.py` | 23 | 0 | 100%|
@@ -743,12 +724,12 @@ All communication between **idecobot** and the physical **myCobot 280** microcon
 | `idecobot/infrastructure/communication/streamer/irobot_telemetry.py` | 16 | 0 | 100%|
 | `idecobot/infrastructure/communication/streamer/istreamer_factory.py` | 17 | 0 | 100%|
 | `idecobot/infrastructure/communication/streamer/mycobot_controller.py` | 44 | 0 | 100%|
-| `idecobot/infrastructure/communication/streamer/mycobot_streamer.py` | 84 | 5 | 94%|
+| `idecobot/infrastructure/communication/streamer/mycobot_streamer.py` | 84 | 0 | 100%|
 | `idecobot/infrastructure/communication/streamer/robot_actuator.py` | 37 | 0 | 100%|
-| `idecobot/infrastructure/communication/streamer/robot_telemetry.py` | 36 | 2 | 94%|
+| `idecobot/infrastructure/communication/streamer/robot_telemetry.py` | 36 | 0 | 100%|
 | `idecobot/infrastructure/communication/streamer/streamer_factory.py` | 19 | 0 | 100%|
 | `idecobot/infrastructure/communication/transport/__init__.py` | 9 | 0 | 100%|
-| `idecobot/infrastructure/communication/transport/mock_serial_transport.py` | 82 | 3 | 96%|
+| `idecobot/infrastructure/communication/transport/mock_serial_transport.py` | 82 | 0 | 100%|
 | `idecobot/infrastructure/communication/transport/serial_transport.py` | 62 | 0 | 100%|
 | `idecobot/infrastructure/communication/transport/transport_constants.py` | 19 | 0 | 100%|
 | `idecobot/infrastructure/diagnostics/__init__.py` | 9 | 0 | 100%|
@@ -759,76 +740,76 @@ All communication between **idecobot** and the physical **myCobot 280** microcon
 | `idecobot/infrastructure/diagnostics/ijoint_diagnostics_reader.py` | 15 | 0 | 100%|
 | `idecobot/infrastructure/diagnostics/iservo_diagnostics_reader.py` | 15 | 0 | 100%|
 | `idecobot/infrastructure/diagnostics/ispatial_diagnostics_reader.py` | 15 | 0 | 100%|
-| `idecobot/infrastructure/diagnostics/joint_diagnostics_reader.py` | 57 | 3 | 95%|
-| `idecobot/infrastructure/diagnostics/servo_diagnostics_reader.py` | 49 | 1 | 98%|
-| `idecobot/infrastructure/diagnostics/spatial_diagnostics_reader.py` | 53 | 3 | 94%|
+| `idecobot/infrastructure/diagnostics/joint_diagnostics_reader.py` | 57 | 0 | 100%|
+| `idecobot/infrastructure/diagnostics/servo_diagnostics_reader.py` | 49 | 0 | 100%|
+| `idecobot/infrastructure/diagnostics/spatial_diagnostics_reader.py` | 53 | 0 | 100%|
 | `idecobot/infrastructure/gui/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/gui/editor/__init__.py` | 9 | 0 | 100%|
-| `idecobot/infrastructure/gui/editor/code_editor.py` | 57 | 3 | 95%|
+| `idecobot/infrastructure/gui/editor/code_editor.py` | 57 | 0 | 100%|
 | `idecobot/infrastructure/gui/editor/editor_constants.py` | 54 | 0 | 100%|
-| `idecobot/infrastructure/gui/editor/editor_coordinator.py` | 76 | 1 | 99%|
-| `idecobot/infrastructure/gui/editor/editor_panel.py` | 69 | 1 | 99%|
-| `idecobot/infrastructure/gui/editor/editor_panel_factory.py` | 60 | 4 | 93%|
+| `idecobot/infrastructure/gui/editor/editor_coordinator.py` | 76 | 0 | 100%|
+| `idecobot/infrastructure/gui/editor/editor_panel.py` | 69 | 0 | 100%|
+| `idecobot/infrastructure/gui/editor/editor_panel_factory.py` | 60 | 0 | 100%|
 | `idecobot/infrastructure/gui/editor/syntax_highlighter.py` | 48 | 0 | 100%|
-| `idecobot/infrastructure/gui/engine.py` | 92 | 40 | 57%|
+| `idecobot/infrastructure/gui/engine.py` | 92 | 0 | 100%|
 | `idecobot/infrastructure/gui/engine_constants.py` | 24 | 0 | 100%|
 | `idecobot/infrastructure/gui/igui.py` | 17 | 0 | 100%|
 | `idecobot/infrastructure/gui/jog/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/gui/jog/cartesian_constants.py` | 33 | 0 | 100%|
-| `idecobot/infrastructure/gui/jog/cartesian_panel.py` | 56 | 3 | 95%|
+| `idecobot/infrastructure/gui/jog/cartesian_panel.py` | 56 | 0 | 100%|
 | `idecobot/infrastructure/gui/jog/jog_constants.py` | 60 | 0 | 100%|
-| `idecobot/infrastructure/gui/jog/jog_coordinator.py` | 90 | 8 | 91%|
-| `idecobot/infrastructure/gui/jog/jog_panel.py` | 50 | 3 | 94%|
-| `idecobot/infrastructure/gui/jog/jog_panel_factory.py` | 59 | 8 | 86%|
+| `idecobot/infrastructure/gui/jog/jog_coordinator.py` | 90 | 0 | 100%|
+| `idecobot/infrastructure/gui/jog/jog_panel.py` | 50 | 0 | 100%|
+| `idecobot/infrastructure/gui/jog/jog_panel_factory.py` | 59 | 0 | 100%|
 | `idecobot/infrastructure/gui/jog/joint_constants.py` | 33 | 0 | 100%|
-| `idecobot/infrastructure/gui/jog/joint_panel.py` | 56 | 3 | 95%|
+| `idecobot/infrastructure/gui/jog/joint_panel.py` | 55 | 0 | 100%|
 | `idecobot/infrastructure/gui/jog/step_constants.py` | 30 | 0 | 100%|
-| `idecobot/infrastructure/gui/jog/step_panel.py` | 52 | 8 | 85%|
+| `idecobot/infrastructure/gui/jog/step_panel.py` | 52 | 0 | 100%|
 | `idecobot/infrastructure/gui/jog/tool_constants.py` | 38 | 0 | 100%|
-| `idecobot/infrastructure/gui/jog/tool_panel.py` | 53 | 1 | 98%|
+| `idecobot/infrastructure/gui/jog/tool_panel.py` | 53 | 0 | 100%|
 | `idecobot/infrastructure/gui/log/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/gui/log/bytecode_constants.py` | 26 | 0 | 100%|
-| `idecobot/infrastructure/gui/log/bytecode_preview.py` | 60 | 12 | 80%|
+| `idecobot/infrastructure/gui/log/bytecode_preview.py` | 60 | 0 | 100%|
 | `idecobot/infrastructure/gui/log/console_constants.py` | 33 | 0 | 100%|
 | `idecobot/infrastructure/gui/log/log_constants.py` | 17 | 0 | 100%|
-| `idecobot/infrastructure/gui/log/log_panel.py` | 50 | 7 | 86%|
-| `idecobot/infrastructure/gui/log/log_panel_factory.py` | 37 | 1 | 97%|
-| `idecobot/infrastructure/gui/log/serial_console.py` | 64 | 9 | 86%|
+| `idecobot/infrastructure/gui/log/log_panel.py` | 50 | 0 | 100%|
+| `idecobot/infrastructure/gui/log/log_panel_factory.py` | 37 | 0 | 100%|
+| `idecobot/infrastructure/gui/log/serial_console.py` | 64 | 0 | 100%|
 | `idecobot/infrastructure/gui/menu/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/gui/menu/diagnostics_menu_handler.py` | 36 | 0 | 100%|
-| `idecobot/infrastructure/gui/menu/file_menu_handler.py` | 48 | 11 | 77%|
-| `idecobot/infrastructure/gui/menu/help_menu_handler.py` | 24 | 2 | 92%|
+| `idecobot/infrastructure/gui/menu/file_menu_handler.py` | 48 | 0 | 100%|
+| `idecobot/infrastructure/gui/menu/help_menu_handler.py` | 24 | 0 | 100%|
 | `idecobot/infrastructure/gui/menu/idiagnostics_menu_handler.py` | 21 | 0 | 100%|
 | `idecobot/infrastructure/gui/menu/ifile_menu_handler.py` | 16 | 0 | 100%|
 | `idecobot/infrastructure/gui/menu/ihelp_menu_handler.py` | 15 | 0 | 100%|
 | `idecobot/infrastructure/gui/menu/imenu_bar.py` | 19 | 0 | 100%|
-| `idecobot/infrastructure/gui/menu/menu_bar.py` | 59 | 7 | 88%|
+| `idecobot/infrastructure/gui/menu/menu_bar.py` | 59 | 0 | 100%|
 | `idecobot/infrastructure/gui/menu/menu_bar_constants.py` | 40 | 0 | 100%|
-| `idecobot/infrastructure/gui/menu/menu_bar_factory.py` | 52 | 1 | 98%|
+| `idecobot/infrastructure/gui/menu/menu_bar_factory.py` | 52 | 0 | 100%|
 | `idecobot/infrastructure/gui/setup/__init__.py` | 9 | 0 | 100%|
-| `idecobot/infrastructure/gui/setup/bundle.py` | 37 | 1 | 97%|
-| `idecobot/infrastructure/gui/setup/dep_validator.py` | 36 | 5 | 86%|
+| `idecobot/infrastructure/gui/setup/bundle.py` | 37 | 0 | 100%|
+| `idecobot/infrastructure/gui/setup/dep_validator.py` | 37 | 0 | 100%|
 | `idecobot/infrastructure/gui/setup/dependencies.py` | 33 | 0 | 100%|
-| `idecobot/infrastructure/gui/setup/factory.py` | 122 | 7 | 94%|
+| `idecobot/infrastructure/gui/setup/factory.py` | 122 | 0 | 100%|
 | `idecobot/infrastructure/gui/setup/gui_bundle_factory_constants.py` | 23 | 0 | 100%|
 | `idecobot/infrastructure/gui/setup/gui_event_handler.py` | 42 | 0 | 100%|
 | `idecobot/infrastructure/gui/setup/igui_event_handler.py` | 22 | 0 | 100%|
 | `idecobot/infrastructure/gui/setup/igui_event_target.py` | 22 | 0 | 100%|
 | `idecobot/infrastructure/gui/setup/keys.py` | 43 | 0 | 100%|
-| `idecobot/infrastructure/gui/setup/opt_validator.py` | 36 | 5 | 86%|
+| `idecobot/infrastructure/gui/setup/opt_validator.py` | 37 | 0 | 100%|
 | `idecobot/infrastructure/gui/setup/options.py` | 17 | 0 | 100%|
-| `idecobot/infrastructure/gui/setup/registry.py` | 24 | 1 | 96%|
-| `idecobot/infrastructure/gui/setup/validator.py` | 61 | 5 | 92%|
+| `idecobot/infrastructure/gui/setup/registry.py` | 24 | 0 | 100%|
+| `idecobot/infrastructure/gui/setup/validator.py` | 62 | 0 | 100%|
 | `idecobot/infrastructure/gui/stream/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/gui/stream/connection_constants.py` | 42 | 0 | 100%|
-| `idecobot/infrastructure/gui/stream/connection_panel.py` | 85 | 2 | 98%|
+| `idecobot/infrastructure/gui/stream/connection_panel.py` | 83 | 0 | 100%|
 | `idecobot/infrastructure/gui/stream/connection_panel_factory.py` | 44 | 0 | 100%|
-| `idecobot/infrastructure/gui/stream/status_bar.py` | 71 | 24 | 66%|
+| `idecobot/infrastructure/gui/stream/status_bar.py` | 71 | 0 | 100%|
 | `idecobot/infrastructure/gui/stream/status_bar_constants.py` | 33 | 0 | 100%|
 | `idecobot/infrastructure/gui/theme/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/gui/theme/color_palette.py` | 34 | 0 | 100%|
 | `idecobot/infrastructure/gui/theme/font_config.py` | 21 | 0 | 100%|
-| `idecobot/infrastructure/gui/theme/theme.py` | 50 | 1 | 98%|
+| `idecobot/infrastructure/gui/theme/theme.py` | 50 | 0 | 100%|
 | `idecobot/infrastructure/gui/theme/theme_constants.py` | 38 | 0 | 100%|
 | `idecobot/infrastructure/gui/toolbar/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/gui/toolbar/itoolbar.py` | 16 | 0 | 100%|
@@ -838,23 +819,23 @@ All communication between **idecobot** and the physical **myCobot 280** microcon
 | `idecobot/infrastructure/storage/__init__.py` | 9 | 0 | 100%|
 | `idecobot/infrastructure/storage/iscript_storage_service.py` | 16 | 0 | 100%|
 | `idecobot/infrastructure/storage/iworkspace_service.py` | 17 | 0 | 100%|
-| `idecobot/infrastructure/storage/script_storage_service.py` | 40 | 6 | 85%|
+| `idecobot/infrastructure/storage/script_storage_service.py` | 40 | 0 | 100%|
 | `idecobot/infrastructure/storage/storage_constants.py` | 19 | 0 | 100%|
 | `idecobot/infrastructure/storage/workspace_constants.py` | 17 | 0 | 100%|
-| `idecobot/infrastructure/storage/workspace_service.py` | 53 | 5 | 91%|
+| `idecobot/infrastructure/storage/workspace_service.py` | 53 | 0 | 100%|
 | `idecobot/setup/__init__.py` | 9 | 0 | 100%|
-| `idecobot/setup/bounds_loader.py` | 41 | 2 | 95%|
+| `idecobot/setup/bounds_loader.py` | 41 | 0 | 100%|
 | `idecobot/setup/bundle.py` | 25 | 0 | 100%|
-| `idecobot/setup/dep_validator.py` | 36 | 0 | 100%|
+| `idecobot/setup/dep_validator.py` | 37 | 0 | 100%|
 | `idecobot/setup/dependencies.py` | 21 | 0 | 100%|
-| `idecobot/setup/factory.py` | 64 | 2 | 97%|
+| `idecobot/setup/factory.py` | 64 | 0 | 100%|
 | `idecobot/setup/gui_factory.py` | 34 | 0 | 100%|
 | `idecobot/setup/keys.py` | 33 | 0 | 100%|
-| `idecobot/setup/opt_validator.py` | 36 | 0 | 100%|
+| `idecobot/setup/opt_validator.py` | 37 | 0 | 100%|
 | `idecobot/setup/options.py` | 16 | 0 | 100%|
-| `idecobot/setup/registry.py` | 34 | 1 | 97%|
-| `idecobot/setup/validator.py` | 53 | 0 | 100%|
-| **Total** | 7030 | 377 | 95% |
+| `idecobot/setup/registry.py` | 34 | 0 | 100%|
+| `idecobot/setup/validator.py` | 54 | 0 | 100%|
+| **Total** | 7039 | 0 | 100% |
 
 </details>
 
@@ -922,7 +903,7 @@ More documentation and info at
 
 ### 📄 Copyright and licence
 
-Copyright (C) 2026 by [vroncevic.github.io/idecobot](https://vroncevic.github.io/idecobot)
+Copyright (C) 2026 - 2027 by [vroncevic.github.io/idecobot](https://vroncevic.github.io/idecobot)
 
 **idecobot** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,
