@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     idecobot is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -72,10 +72,10 @@ from idecobot.infrastructure.gui.toolbar.toolbar_factory import ToolbarFactory
 from idecobot.infrastructure.storage.iscript_storage_service import IScriptStorageService
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/idecobot'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/idecobot'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/idecobot/blob/dev/LICENSE'
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -260,9 +260,9 @@ class GUIBundleFactory:
         menu_bar: MenuBar = MenuBarFactory.create_menu_bar(
             root=root,
             storage=storage,
-            on_load=lambda code: editor_panel.set_text(code),
-            on_get=lambda: editor_panel.get_text(),
-            on_new=lambda: editor_panel.clear(),
+            on_load=editor_panel.set_text,
+            on_get=editor_panel.get_text,
+            on_new=editor_panel.clear,
             diagnostics=diagnostics_coordinator,
             on_log=handler.append_log,
             constants=menu_bar_constants,

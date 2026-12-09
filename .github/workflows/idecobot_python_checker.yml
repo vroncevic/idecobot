@@ -5,13 +5,10 @@ on:
     branches: [ master, main ]
     paths:
       - 'idecobot/**/*.py'
-      - 'setup.py'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'idecobot/**/*.py'
-      - 'setup.py'
-
 permissions:
   contents: read
 

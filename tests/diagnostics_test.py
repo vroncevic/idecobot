@@ -4,7 +4,7 @@
 Module
     diagnostics_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     idecobot is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -68,10 +68,10 @@ from idecobot.infrastructure.diagnostics.spatial_diagnostics_reader import (
 )
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/idecobot'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/idecobot'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/idecobot/blob/dev/LICENSE'
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -183,11 +183,11 @@ class TestDiagnostics(TestCase):
         '''
         Tests version string retrieval across all components.
         '''
-        self.assertEqual(self.joint_reader.get_version(), '1.0.3')
-        self.assertEqual(self.servo_reader.get_version(), '1.0.3')
-        self.assertEqual(self.spatial_reader.get_version(), '1.0.3')
-        self.assertEqual(self.coordinator.get_version(), '1.0.3')
-        self.assertEqual(DiagnosticsFactory.get_version(), '1.0.3')
+        self.assertEqual(self.joint_reader.get_version(), '1.0.4')
+        self.assertEqual(self.servo_reader.get_version(), '1.0.4')
+        self.assertEqual(self.spatial_reader.get_version(), '1.0.4')
+        self.assertEqual(self.coordinator.get_version(), '1.0.4')
+        self.assertEqual(DiagnosticsFactory.get_version(), '1.0.4')
 
 
 if __name__ == '__main__':

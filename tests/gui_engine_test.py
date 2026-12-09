@@ -4,7 +4,7 @@
 Module
     test_gui_engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     idecobot is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -33,10 +33,10 @@ from idecobot.setup.bundle import IDECobotBundle
 from idecobot.setup.factory import IDECobotBundleFactory
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/idecobot'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/idecobot'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/idecobot/blob/dev/LICENSE'
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -99,7 +99,7 @@ class TestGUIEngine(TestCase):
         '''
         self.assertTrue(self.gui.is_initialized())
         self.assertIsNotNone(self.gui.get_bundle())
-        self.assertEqual(self.gui.get_version(), '1.0.3')
+        self.assertEqual(self.gui.get_version(), '1.0.4')
 
     def test_gui_logging_and_bytecode(self) -> None:
         '''
@@ -119,7 +119,7 @@ class TestGUIEngine(TestCase):
             constants=constants
         )
         self.assertTrue(direct_gui.is_initialized())
-        self.assertEqual(direct_gui.get_version(), '1.0.3')
+        self.assertEqual(direct_gui.get_version(), '1.0.4')
         self.assertIs(direct_gui.get_bundle(), self.gui.get_bundle())
 
 

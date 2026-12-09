@@ -4,7 +4,7 @@
 Module
     menu_bar_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     idecobot is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -34,10 +34,10 @@ from idecobot.infrastructure.gui.menu.menu_bar_constants import MenuBarConstants
 from idecobot.infrastructure.gui.menu.menu_bar_factory import MenuBarFactory
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/idecobot'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/idecobot'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/idecobot/blob/dev/LICENSE'
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -191,7 +191,7 @@ class TestMenuBar(TestCase):
         self.assertIsInstance(bar.get_help_handler(), IHelpMenuHandler)
         self.assertEqual(bar.constants, self.constants)
         self.assertIsInstance(bar.menu_bar, Menu)
-        self.assertEqual(bar.get_version(), '1.0.3')
+        self.assertEqual(bar.get_version(), '1.0.4')
 
     def test_file_handler_actions(self) -> None:
         '''
@@ -200,7 +200,7 @@ class TestMenuBar(TestCase):
         bar: MenuBar = self.create_menu_bar()
         bar.new_script()
         self.assertTrue(self.new_called)
-        self.assertEqual(bar.get_file_handler().get_version(), '1.0.3')
+        self.assertEqual(bar.get_file_handler().get_version(), '1.0.4')
 
     def test_diagnostics_handler_actions(self) -> None:
         '''
@@ -232,7 +232,7 @@ class TestMenuBar(TestCase):
 
         diag_handler.run_startup_diagnostics()
         self.assertEqual(len(self.logged_messages), 7 + 5)
-        self.assertEqual(diag_handler.get_version(), '1.0.3')
+        self.assertEqual(diag_handler.get_version(), '1.0.4')
 
     def test_help_handler_actions(self) -> None:
         '''
@@ -240,7 +240,7 @@ class TestMenuBar(TestCase):
         '''
         bar: MenuBar = self.create_menu_bar()
         help_handler = bar.get_help_handler()
-        self.assertEqual(help_handler.get_version(), '1.0.3')
+        self.assertEqual(help_handler.get_version(), '1.0.4')
 
 
 if __name__ == '__main__':
